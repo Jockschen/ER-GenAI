@@ -47,10 +47,22 @@ ER-GenAI 是一个基于 Flask、Qwen 模型服务和 Matplotlib 的 ER 图自�
 → 生成 ER 图或展示修正建议  
 → 保存历史记录
 
+## 当前目录说明
+
+本项目文件已经放在 GitHub 仓库一级目录，云平台应直接从仓库根目录读取 `Dockerfile`、`requirements.txt` 和 `app.py`。
+
+部署时不要再填写二级目录 `ER-GenAI` 作为构建目录。腾讯云 CloudBase 云托管建议使用：
+
+```text
+构建目录：/
+Dockerfile 路径：Dockerfile
+服务端口：7860
+```
+
 ## 项目结构
 
 ```text
-ER-GenAI/
+ER-GenAI An LLM-Powered ER Diagram Generation System/
 ├── app.py                         # Flask 应用入口与路由定义
 ├── config.py                      # 项目配置与环境变量加载
 ├── extensions.py                  # Flask 扩展初始化
