@@ -1,9 +1,0 @@
-.env
-__pycache__/
-*.pyc
-instance/*.db
-static/results/images/*.png
-static/results/json/*.json
-!static/images/app_icon.png
-!static/images/favicon.png
-.venv/
