@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}审查结果 - ER-GenAI{% endblock %}
+
+{% block content %}
+<div class="page-toolbar d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+    <div>
+        <span class="eyebrow">Code Review</span>
+        <h1 class="page-title mt-2 mb-1">审查结果 #{{ record.id }}</h1>
+        <div class="text-secondary">审查时间：{{ record.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-primary">返回</a>
+        <a href="{{ url_for('review_history') }}" class="btn btn-light-primary">审查历史</a>
+    </div>
+</div>
+
+<section class="app-card mb-4 review-summary">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3">
+        <div>
+            <h2 class="section-title mb-2">总结</h2>
+            <p class="mb-0">{{ review_data.summary }}</p>
+        </div>
+        {% if review_data.is_valid %}
+            <span class="status-badge status-valid">未发现明显问题</span>
+        {% else %}
+            <span class="status-badge status-invalid">发现问题</span>
+        {% endif %}
+    </div>
+    {% if review_data.notes %}
+        <ul class="review-notes mb-0 mt-3">
+            {% for note in review_data.notes %}
+                <li>{{ note }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>
+
+<section class="app-card mb-4">
+    <h2 class="section-title mb-3">问题列表</h2>
+    {% if review_data.issues %}
+        <div class="table-responsive">
+            <table class="table table-modern issue-table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>行号</th>
+                    <th>级别</th>
+                    <th>类型</th>
+                    <th>问题</th>
+                    <th>建议</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for issue in review_data.issues %}
+                    <tr>
+                        <td>{{ issue.line if issue.line is not none else "-" }}</td>
+                        <td><span class="issue-level issue-{{ issue.level }}">{{ issue.level }}</span></td>
+                        <td>{{ issue.type }}</td>
+                        <td>{{ issue.message }}</td>
+                        <td>{{ issue.suggestion }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">暂无问题。</div>
+    {% endif %}
+</section>
+
+<div class="review-code-grid">
+    <section class="app-card code-panel">
+        <h2 class="section-title mb-3">原始代码</h2>
+        <div class="copy-code-wrap">
+            <button type="button" class="copy-code-btn" data-copy-target="originalCode">复制</button>
+            <pre class="code-block review-code-block" id="originalCode">{{ record.input_code }}</pre>
+        </div>
+    </section>
+    <section class="app-card code-panel">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+            <h2 class="section-title mb-0">修正代码</h2>
+            {% if review_data.corrected_code %}
+                <form method="post" action="{{ url_for('generate') }}" class="m-0">
+                    <input type="hidden" name="action_type" value="generate">
+                    <input type="hidden" name="input_type" value="{{ record.input_type }}">
+                    <textarea name="input_code" class="d-none">{{ review_data.corrected_code }}</textarea>
+                    <button type="submit" class="btn btn-sm btn-primary">再次生成 ER 图</button>
+                </form>
+            {% endif %}
+        </div>
+        {% if review_data.corrected_code %}
+            <div class="copy-code-wrap">
+                <button type="button" class="copy-code-btn" data-copy-target="correctedCode">复制</button>
+                <pre class="code-block review-code-block" id="correctedCode">{{ review_data.corrected_code }}</pre>
+            </div>
+        {% else %}
+            <div class="empty-state compact-empty">暂无修正代码。</div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
