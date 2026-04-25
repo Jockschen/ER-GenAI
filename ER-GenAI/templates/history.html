@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}ER 历史 - ER-GenAI{% endblock %}
+
+{% block content %}
+<div class="page-toolbar d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="eyebrow">Generation History</span>
+        <h1 class="page-title mt-2 mb-1">ER 历史</h1>
+        <p class="section-subtitle mb-0">查看已生成的 ER 图记录，并支持继续查看结果或下载图片。</p>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">返回首页</a>
+</div>
+
+<section class="app-card">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+        <div>
+            <h2 class="section-title mb-1">记录列表</h2>
+            <p class="section-subtitle mb-0">系统按生成时间倒序展示历史记录。</p>
+        </div>
+        <span class="badge rounded-pill text-bg-light border">共 {{ records|length }} 条记录</span>
+    </div>
+
+    {% if records %}
+        <div class="table-responsive">
+            <table class="table table-modern table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>编号</th>
+                    <th>输入类型</th>
+                    <th>生成时间</th>
+                    <th class="text-md-center">操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td class="fw-semibold">#{{ record.id }}</td>
+                        <td>
+                            <span class="badge rounded-pill text-bg-primary-subtle text-primary-emphasis">
+                                {{ "Python ORM 代码" if record.input_type == "python" else "SQL 建表语句" }}
+                            </span>
+                        </td>
+                        <td class="text-secondary">{{ record.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+                        <td>
+                            <div class="d-flex flex-wrap justify-content-md-center gap-2">
+                                <a class="btn btn-sm btn-primary" href="{{ url_for('result', record_id=record.id) }}">查看结果</a>
+                                <a class="btn btn-sm btn-outline-success" href="{{ url_for('download', record_id=record.id) }}">下载图片</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state py-5">
+            <h3 class="h5 mb-2">暂无历史记录</h3>
+            <p class="mb-3">完成一次 ER 图生成后，系统将在此处展示对应记录。</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">开始生成</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

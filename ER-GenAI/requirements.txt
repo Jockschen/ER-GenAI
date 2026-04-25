@@ -1,0 +1,9 @@
+Flask>=3.0,<4.0
+Flask-SQLAlchemy>=3.1,<4.0
+python-dotenv>=1.0,<2.0
+openai>=1.54,<2.0
+httpx>=0.23,<0.28
+gunicorn>=21.2,<23.0
+pydantic>=2.0,<3.0
+matplotlib>=3.8,<4.0
+Werkzeug>=3.0,<4.0

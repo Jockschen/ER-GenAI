@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}系统信息 - ER-GenAI{% endblock %}
+
+{% block content %}
+<div class="page-toolbar mb-4">
+    <span class="eyebrow">System Information</span>
+    <h1 class="page-title mt-2 mb-1">系统信息</h1>
+    <p class="section-subtitle mb-0">ER-GenAI：基于大语言模型的 ER 图自动生成系统。</p>
+</div>
+
+<section class="app-card license-card">
+    <div class="license-section">
+        <h2>系统名称</h2>
+        <p>ER-GenAI：基于大语言模型的 ER 图自动生成系统</p>
+    </div>
+
+    <div class="license-section">
+        <h2>英文名称</h2>
+        <p>ER-GenAI: An LLM-Powered ER Diagram Generation System</p>
+    </div>
+
+    <div class="license-section">
+        <h2>系统版本</h2>
+        <p>Version 1.1.0</p>
+    </div>
+
+    <div class="license-section">
+        <h2>核心功能</h2>
+        <ul class="info-list mb-0">
+            <li>解析 SQL 建表语句和 Python ORM 模型代码。</li>
+            <li>生成标准化 ER JSON，并自动绘制 ER 图。</li>
+            <li>审查输入代码，返回问题列表和建议修正代码。</li>
+            <li>支持 ER 图下载、ER 历史和审查历史。</li>
+        </ul>
+    </div>
+
+    <div class="license-section">
+        <h2>使用流程</h2>
+        <p>在首页输入 SQL 或 Python ORM 代码，选择“生成 ER 图”或“审查代码”，系统会展示对应结果并保存历史记录。</p>
+    </div>
+
+    <div class="license-section">
+        <h2>技术组件</h2>
+        <p>本系统主要基于 Flask、Flask-SQLAlchemy、Pydantic、Matplotlib、Bootstrap、OpenAI 兼容 SDK 以及 Qwen 模型服务构建。</p>
+    </div>
+
+    <div class="license-section">
+        <h2>模型服务配置</h2>
+        <p>访问密钥、服务地址和模型名称通过本地环境变量文件配置。未配置访问密钥时，系统会使用内置示例数据完成演示流程。</p>
+    </div>
+
+    <div class="license-section">
+        <h2>安全说明</h2>
+        <p>系统不会执行用户输入代码，也不会执行模型返回的修正代码。模型服务只负责语义解析和代码审查。</p>
+    </div>
+
+    <div class="license-section">
+        <h2>结果说明</h2>
+        <p>生成结果和审查建议依赖输入代码质量与模型返回内容，仅作为数据库建模辅助参考，最终结构应由使用者确认。</p>
+    </div>
+
+    <div class="license-section mb-0">
+        <h2>版权信息</h2>
+        <p>Copyright © 2026 ER-GenAI. All Rights Reserved.</p>
+    </div>
+</section>
+{% endblock %}
