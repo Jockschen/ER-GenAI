@@ -127,7 +127,7 @@ def render_er_diagram(er_data: dict, save_path: str) -> str:
             offset = (attr_index - (len(right_attrs) - 1) / 2) * attr_spacing
             _draw_attribute(ax, center_x + 1.1, y, center_x + 4.0, y + offset, attribute)
 
-    for relation_index, relation in enumerate(relations):
+    for relation in relations:
         from_pos = positions.get(relation["from_entity"])
         to_pos = positions.get(relation["to_entity"])
         if not from_pos or not to_pos:

@@ -7,3 +7,5 @@ static/results/json/*.json
 !static/images/app_icon.png
 !static/images/favicon.png
 .venv/
+.idea/
+

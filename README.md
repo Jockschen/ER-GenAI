@@ -59,6 +59,8 @@ Dockerfile 路径：Dockerfile
 服务端口：7860
 ```
 
+`.idea/` 是本地 IDE 配置目录，已在 `.gitignore` 和 `.dockerignore` 中忽略，不属于部署必需文件。
+
 ## 项目结构
 
 ```text
