@@ -6,7 +6,7 @@
     <div>
         <span class="eyebrow">Generation Result</span>
         <h1 class="page-title mt-2 mb-1">ER 图生成结果 #{{ record.id }}</h1>
-        <div class="text-secondary">生成时间：{{ record.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</div>
+        <div class="text-secondary">生成时间：{{ record.created_at|bj_time }}</div>
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a href="{{ url_for('download', record_id=record.id) }}" class="btn btn-success">下载图片</a>
@@ -35,7 +35,10 @@
                 <h2 class="section-title mb-0">输入代码</h2>
                 <span class="small text-secondary">Source Code</span>
             </div>
-            <pre class="code-block">{{ record.input_code }}</pre>
+            <div class="copy-code-wrap">
+                <button type="button" class="copy-code-btn" data-copy-target="sourceCode">复制</button>
+                <pre class="code-block" id="sourceCode">{{ record.input_code }}</pre>
+            </div>
         </section>
     </div>
     <div class="col-lg-6">
@@ -44,7 +47,10 @@
                 <h2 class="section-title mb-0">解析后的 ER JSON</h2>
                 <span class="small text-secondary">Structured JSON</span>
             </div>
-            <pre class="code-block">{{ er_json }}</pre>
+            <div class="copy-code-wrap">
+                <button type="button" class="copy-code-btn" data-copy-target="erJsonCode">复制</button>
+                <pre class="code-block" id="erJsonCode">{{ er_json }}</pre>
+            </div>
         </section>
     </div>
 </div>

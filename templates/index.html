@@ -5,24 +5,64 @@
 <section class="hero-card mb-4 mb-lg-5">
     <div class="hero-grid">
         <div class="hero-main">
-            <div class="hero-title-row">
+            <div class="hero-brand-row mb-4">
                 <img src="{{ url_for('static', filename='images/app_icon.png') }}" alt="ER-GenAI Logo" class="hero-logo">
                 <div>
-                    <span class="eyebrow">LLM-Powered ER Diagram Generation</span>
-                    <h1 class="display-title mt-3 mb-3">ER-GenAI：基于大语言模型的 ER 图自动生成系统</h1>
+                    <span class="hero-brand">ER-GenAI</span>
+                    <span class="hero-brand-subtitle">LLM-Powered ER Diagram Generation</span>
                 </div>
             </div>
-            <p class="hero-text mb-0">输入 SQL 建表语句或 Python ORM 模型代码，选择生成 ER 图或审查代码。</p>
+            <span class="eyebrow">Database Modeling Assistant</span>
+            <h1 class="display-title mt-3 mb-3">让 SQL 与 ORM 代码快速转化为清晰 ER 图</h1>
+            <p class="hero-text mb-4">面向数据库建模、代码审查和系统设计场景，基于 Qwen 模型服务解析结构语义，并通过 Matplotlib 自动生成可下载的 ER 图。</p>
+            <div class="hero-actions d-flex flex-wrap gap-3">
+                <a href="#workspace" class="btn btn-primary btn-lg px-4">开始生成</a>
+                <a href="{{ url_for('er_history') }}" class="btn btn-outline-primary btn-lg px-4">查看历史</a>
+            </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            <div class="diagram-card diagram-card-main">
+                <div class="diagram-card-title">User</div>
+                <div class="diagram-line"></div>
+                <div class="diagram-row"><span>id</span><strong>PK</strong></div>
+                <div class="diagram-row"><span>username</span><strong>VARCHAR</strong></div>
+            </div>
+            <div class="diagram-relation">1 : N</div>
+            <div class="diagram-card diagram-card-secondary">
+                <div class="diagram-card-title">BorrowRecord</div>
+                <div class="diagram-line"></div>
+                <div class="diagram-row"><span>user_id</span><strong>FK</strong></div>
+                <div class="diagram-row"><span>book_id</span><strong>FK</strong></div>
+            </div>
         </div>
     </div>
 </section>
 
+<section class="feature-grid mb-4 mb-lg-5" aria-label="核心能力">
+    <div class="feature-card">
+        <span class="feature-index">01</span>
+        <h2>ER 图生成</h2>
+        <p>解析 SQL 建表语句或 Python ORM 模型，输出标准化 ER JSON 并自动绘图。</p>
+    </div>
+    <div class="feature-card">
+        <span class="feature-index">02</span>
+        <h2>代码审查</h2>
+        <p>检查主键、外键、字段定义和建模规范，返回问题列表与修正建议。</p>
+    </div>
+    <div class="feature-card">
+        <span class="feature-index">03</span>
+        <h2>云端部署</h2>
+        <p>支持 Docker 化运行，适配 CloudBase、函数计算 FC 和 ModelScope 创空间。</p>
+    </div>
+</section>
+
 <form method="post" action="{{ url_for('generate') }}" id="mainForm">
-    <div class="workspace-grid">
+    <div class="workspace-grid" id="workspace">
         <div class="workspace-main">
             <section class="app-card h-100 editor-card">
                 <div class="card-heading d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-3 mb-3">
                     <div>
+                        <span class="side-label">Workspace</span>
                         <h2 class="section-title mb-1">代码输入</h2>
                         <p class="section-subtitle mb-0">选择操作和输入类型，然后粘贴代码。</p>
                     </div>

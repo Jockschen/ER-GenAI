@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from flask import Flask, flash, redirect, render_template, request, send_file, url_for
 from pydantic import ValidationError
@@ -23,6 +23,12 @@ def create_app() -> Flask:
 
     db.init_app(app)
     ensure_directories(app.root_path)
+
+    @app.template_filter("bj_time")
+    def format_bj_time(value: datetime | None) -> str:
+        if value is None:
+            return "-"
+        return (value + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S")
 
     with app.app_context():
         db.create_all()
