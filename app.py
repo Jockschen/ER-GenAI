@@ -8,7 +8,6 @@ from pydantic import ValidationError
 from config import Config
 from extensions import db
 from models import DiagramRecord, ReviewRecord
-from services.er_drawer import render_er_diagram
 from services.er_normalizer import normalize_er_data
 from services.er_validator import validate_er_data, validate_review_data
 from services.prompt_builder import build_python_prompt, build_sql_prompt
@@ -79,6 +78,8 @@ def create_app() -> Flask:
             return redirect(url_for("index"))
 
         try:
+            from services.er_drawer import render_er_diagram
+
             image_path, json_path = generate_result_paths(app.root_path)
             render_er_diagram(er_data, image_path)
 
@@ -93,7 +94,7 @@ def create_app() -> Flask:
                 input_type=input_type,
                 input_code=input_code,
                 er_json=dumps_pretty(er_data),
-                image_path=os.path.relpath(image_path, app.root_path).replace("\\", "/"),
+                image_path=image_path if os.getenv("VERCEL") else os.path.relpath(image_path, app.root_path).replace("\\", "/"),
                 created_at=datetime.utcnow(),
             )
             db.session.add(record)
@@ -198,10 +199,19 @@ def create_app() -> Flask:
             er_json=dumps_pretty(er_data),
         )
 
+    @app.route("/result-image/<int:record_id>")
+    def result_image(record_id: int):
+        record = db.get_or_404(DiagramRecord, record_id)
+        image_path = record.image_path if os.path.isabs(record.image_path) else os.path.join(app.root_path, record.image_path)
+        if not os.path.exists(image_path):
+            flash("图片文件不存在，可能已被删除。", "warning")
+            return redirect(url_for("result", record_id=record.id))
+        return send_file(image_path, mimetype="image/png")
+
     @app.route("/download/<int:record_id>")
     def download(record_id: int):
         record = db.get_or_404(DiagramRecord, record_id)
-        image_path = os.path.join(app.root_path, record.image_path)
+        image_path = record.image_path if os.path.isabs(record.image_path) else os.path.join(app.root_path, record.image_path)
         if not os.path.exists(image_path):
             flash("图片文件不存在，可能已被删除。", "warning")
             return redirect(url_for("result", record_id=record.id))

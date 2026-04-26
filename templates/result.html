@@ -24,7 +24,7 @@
         <span class="badge rounded-pill text-bg-light border">{{ "Python ORM 代码" if record.input_type == "python" else "SQL 建表语句" }}</span>
     </div>
     <div class="result-image-wrap">
-        <img src="{{ url_for('static', filename=record.image_path.replace('static/', '')) }}" class="img-fluid result-image" alt="ER 图">
+        <img src="{{ url_for('result_image', record_id=record.id) }}" class="img-fluid result-image" alt="ER 图">
     </div>
 </section>
 
